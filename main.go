@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"runtime/debug"
 	"strconv"
 	"strings"
 	"sync"
@@ -31,9 +32,12 @@ import (
 	"github.com/stelzo/migrate/v4/source/file"
 )
 
+// version is the release tag, set at build time by goreleaser (-X main.version).
+var version = "dev"
+
 var (
-	DoduapiMajor       = 1                                           // Major version also used for prefixing API routes.
-	DoduapiVersion     = fmt.Sprintf("v%d.1.0-beta.2", DoduapiMajor) // change with every release
+	DoduapiMajor       = 1                       // Major version also used for prefixing API routes.
+	DoduapiVersion     = releaseVersion(version) // from the release tag, see releaseVersion
 	DoduapiShort       = "doduapi - Open Dofus Encyclopedia API"
 	DoduapiLong        = ""
 	DoduapiVersionHelp = DoduapiShort + "\n" + DoduapiVersion + "\nhttps://github.com/dofusdude/doduapi"
@@ -593,4 +597,17 @@ func rootCommand(ccmd *cobra.Command, args []string) {
 			log.Fatal(err)
 		}
 	}
+}
+
+// releaseVersion returns the version stamped by goreleaser, else the module
+// version Go records for "go install ...@vX" and "go build" in a git checkout,
+// else "dev".
+func releaseVersion(v string) string {
+	if v != "dev" && v != "" {
+		return "v" + strings.TrimPrefix(v, "v")
+	}
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		return info.Main.Version
+	}
+	return "dev"
 }
