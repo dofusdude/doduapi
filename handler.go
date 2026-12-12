@@ -47,7 +47,7 @@ var (
 	}
 	setAllowedExpandFields       = utils.Concat(mountAllowedExpandFields, []string{"equipment_ids"})
 	itemAllowedExpandFields      = utils.Concat(mountAllowedExpandFields, []string{"recipe", "description", "conditions", "pods"})
-	equipmentAllowedExpandFields = utils.Concat(itemAllowedExpandFields, []string{"range", "parent_set", "is_weapon", "critical_hit_probability", "critical_hit_bonus", "max_cast_per_turn", "ap_cost"})
+	equipmentAllowedExpandFields = utils.Concat(itemAllowedExpandFields, []string{"range", "parent_set", "is_weapon", "enhanceable", "critical_hit_probability", "critical_hit_bonus", "max_cast_per_turn", "ap_cost"})
 )
 
 type Hit struct {
@@ -644,6 +644,11 @@ func ListItems(itemType string, w http.ResponseWriter, r *http.Request) {
 		mIsWeapon := p.Type.SuperTypeId == 2 // is weapon
 		if expansions.Has("is_weapon") {
 			item.IsWeapon = &mIsWeapon
+		}
+
+		if expansions.Has("enhanceable") {
+			enhanceable := p.Enhanceable
+			item.Enhanceable = &enhanceable
 		}
 
 		if expansions.Has("parent_set") {
