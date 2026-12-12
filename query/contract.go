@@ -24,7 +24,7 @@ var (
 	MountFields      = []string{"effects"}
 	SetFields        = []string{"effects", "equipment_ids"}
 	ItemFields       = []string{"effects", "recipe", "description", "conditions", "pods"}
-	EquipmentFields  = append(append([]string{}, ItemFields...), "range", "parent_set", "is_weapon", "critical_hit_probability", "critical_hit_bonus", "max_cast_per_turn", "ap_cost", "combat")
+	EquipmentFields  = append(append([]string{}, ItemFields...), "range", "parent_set", "is_weapon", "enhanceable", "critical_hit_probability", "critical_hit_bonus", "max_cast_per_turn", "ap_cost", "combat")
 	SearchItemFields = []string{"type", "image_urls", "level"}
 )
 

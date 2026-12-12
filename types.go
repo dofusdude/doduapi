@@ -165,6 +165,7 @@ type APIEquipment struct {
 	Description string             `json:"description"`
 	Type        ApiType            `json:"type"`
 	IsWeapon    bool               `json:"is_weapon"`
+	Enhanceable bool               `json:"enhanceable"`
 	Level       int                `json:"level"`
 	Pods        int                `json:"pods"`
 	ImageUrls   ApiImageUrls       `json:"image_urls,omitempty"`
@@ -196,6 +197,7 @@ func RenderEquipment(item *mapping.MappedMultilangItemUnity, lang string) APIEqu
 		Pods:        item.Pods,
 		ImageUrls:   RenderImageUrls(utils.ImageUrls(item.IconId, "item", config.ItemImgResolutions, config.ApiScheme, config.MajorVersion, config.ApiHostName, config.IsBeta)),
 		IsWeapon:    false,
+		Enhanceable: item.Enhanceable,
 		Recipe:      nil,
 		ParentSet:   setLink,
 	}
@@ -227,6 +229,7 @@ type APIWeapon struct {
 	Description            string             `json:"description"`
 	Type                   ApiType            `json:"type"`
 	IsWeapon               bool               `json:"is_weapon"`
+	Enhanceable            bool               `json:"enhanceable"`
 	Level                  int                `json:"level"`
 	Pods                   int                `json:"pods"`
 	ImageUrls              ApiImageUrls       `json:"image_urls,omitempty"`
@@ -271,8 +274,9 @@ func RenderWeapon(item *mapping.MappedMultilangItemUnity, lang string) APIWeapon
 			Min: item.MinRange,
 			Max: item.Range,
 		},
-		IsWeapon:  true,
-		ParentSet: setLink,
+		IsWeapon:    true,
+		Enhanceable: item.Enhanceable,
+		ParentSet:   setLink,
 	}
 
 	weapon.Conditions = RenderConditionTree(item.Conditions, lang)
@@ -400,9 +404,10 @@ type APIListItem struct {
 	Effects     []ApiEffect       `json:"effects,omitempty"`
 
 	// extra equipment
-	IsWeapon  *bool              `json:"is_weapon,omitempty"`
-	Pods      *int               `json:"pods,omitempty"`
-	ParentSet *APISetReverseLink `json:"parent_set,omitempty"`
+	IsWeapon    *bool              `json:"is_weapon,omitempty"`
+	Enhanceable *bool              `json:"enhanceable,omitempty"`
+	Pods        *int               `json:"pods,omitempty"`
+	ParentSet   *APISetReverseLink `json:"parent_set,omitempty"`
 
 	// extra weapon
 	CriticalHitProbability *int             `json:"critical_hit_probability,omitempty"`

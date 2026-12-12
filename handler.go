@@ -552,6 +552,11 @@ func ListItems(itemType string, w http.ResponseWriter, r *http.Request) {
 			item.IsWeapon = &mIsWeapon
 		}
 
+		if expansions.Has("enhanceable") {
+			enhanceable := p.Enhanceable
+			item.Enhanceable = &enhanceable
+		}
+
 		if expansions.Has("parent_set") {
 			if p.HasParentSet {
 				item.ParentSet = &APISetReverseLink{
